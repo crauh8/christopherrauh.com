@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Christopher Rauh</title>
+<meta name="description" content="Christopher Rauh, ATRAE Distinguished Researcher at IAE-CSIC Barcelona. Political economy, labor economics, data science, machine learning and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an academic's home page, calm and exact
+   IDEA an engineering datasheet for a research programme: one cobalt strip, dense exact panels
+   PICTURE "Research at a glance": every published paper drawn as a block, stacked by year, coloured by type
+   COLOUR white ground, black ink, cobalt #1240e0 lead, pale #eef2ff zones, one orange accent for forthcoming
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: cobalt strip with name left, portrait right, chart full width below; phone: name, portrait, chart, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5060,#a3abc0);--line:light-dark(#d9deea,#252b40);--zone:light-dark(#eef2ff,#121831);--blue:light-dark(#1240e0,#6f8dff);--blue2:light-dark(#9db0f5,#34449a);--strip:#1240e0;--strip-ink:#ffffff;--acc:light-dark(#e2560b,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--strip:#16205a}}
+:root[data-theme=dark]{--strip:#16205a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h3{font-size:20px;margin:40px 0 14px;padding-top:14px;border-top:2px solid var(--ink)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.zone{background:var(--zone)}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav.top .me{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ink);text-decoration:none;font-size:18px;white-space:nowrap}
+nav.top ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav.top li a{color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap}
+nav.top li a:hover{color:var(--ink)}
+.hero{background:var(--strip);color:var(--strip-ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:40em;margin:0 0 22px;color:#dfe6ff}
+.hero a{color:#fff}
+.roles{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;font-size:15px}
+.roles li{padding-left:14px;border-left:2px solid rgba(255,255,255,.45);color:#e8ecff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #fff;border-radius:4px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:#fff;color:#1240e0}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.solid:hover{background:#e6ebff}
+.portrait{position:relative;aspect-ratio:454/530;background:#0d2fae;border-radius:4px;overflow:hidden;display:grid;place-items:center;font:700 72px/1 "Space Grotesk",sans-serif;color:#8ea6ff}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.credit{font-size:13px;color:#c8d3ff;margin-top:8px}
+.glance{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:end}
+.glance h2{margin-bottom:8px}
+.glance p{margin:0;color:var(--mute)}
+.fig{position:relative;height:260px;margin-top:24px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stat b{display:block;font:600 40px/1 "Space Grotesk",sans-serif;color:var(--blue)}
+.stat span{font-size:14px;color:var(--mute)}
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about p{margin:0 0 16px;max-width:68ch}
+.facts{border-top:2px solid var(--ink)}
+.facts dl{margin:0}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--blue);padding:22px;display:flex;flex-direction:column;gap:10px}
+.proj h3{margin:0;padding:0;border:0;font-size:22px}
+.proj p{margin:0;font-size:15px}
+.proj .more{margin-top:auto;font-size:14px;color:var(--mute)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pubs .yr{font:600 15px/1.5 "Space Grotesk",sans-serif;color:var(--mute);white-space:nowrap}
+.pubs .yr.fc{color:var(--acc)}
+.pubs .t{font-weight:600}
+.pubs .t a{color:var(--ink);text-decoration:none}
+.pubs .t a:hover{color:var(--blue);text-decoration:underline}
+.pubs .w{color:var(--mute)}
+.pubs .v{font-style:italic}
+.pubs .note{font-size:14px;color:var(--mute);margin-top:4px}
+.pubs details{margin-top:6px;font-size:15px}
+.pubs summary{cursor:pointer;color:var(--blue);font-size:14px;width:max-content}
+.pubs details p{margin:8px 0 0;max-width:75ch;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;background:var(--zone);color:var(--blue);margin-left:6px;vertical-align:1px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.teach{list-style:none;margin:0;padding:0}
+.teach li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.teach b{font:600 15px "Space Grotesk",sans-serif;color:var(--mute);white-space:nowrap}
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+details.press{border-top:1px solid var(--line);padding:12px 0}
+details.press>summary{cursor:pointer;font:600 18px "Space Grotesk",sans-serif}
+details.press ul{columns:2 300px;column-gap:40px;list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+details.press li{break-inside:avoid;padding:4px 0}
+details.press li span{color:var(--mute);display:inline-block;min-width:5.6em}
+footer{background:var(--strip);color:#e8ecff}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+footer h2{color:#fff}
+footer p{margin:0 0 10px}
+.small{font-size:13px;color:#c8d3ff;margin-top:28px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) 180px}.glance{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){nav.top ul{display:none}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;width:140px}.portrait{font-size:44px}.roles{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.pubs>li{grid-template-columns:minmax(0,1fr);gap:2px}.teach li{grid-template-columns:minmax(0,1fr);gap:0}.fig{height:220px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Christopher Rauh</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#talks">Talks &amp; podcasts</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Christopher Rauh</h1>
+      <p class="lead">Economist working on political economy, labor economics and conflict, using machine learning and AI to measure what is hard to measure.</p>
+      <ul class="roles">
+        <li><a href="https://www.iae.csic.es/people/faculty/rauh-christopher">ATRAE Distinguished Researcher</a>, Instituto de Análisis Económico (IAE-CSIC), Barcelona</li>
+        <li><a href="https://bse.eu/people/rauh-christopher">Affiliated Professor</a>, Barcelona School of Economics</li>
+        <li><a href="https://www.econ.cam.ac.uk/people/academic/christopher-rauh">Affiliated Professor</a>, University of Cambridge</li>
+        <li>Associate Editor, Economic Journal</li>
+        <li>Co-director of Graduate Studies, IDEA (Universitat Autònoma de Barcelona)</li>
+        <li>Co-founder and co-director of <a href="https://conflictforecast.org/">conflictforecast.org</a> and <a href="https://econai.iae-csic.org/">EconAI</a></li>
+        <li>CEPR, IZA and HCEO Affiliate</li>
+        <li>Steering committee, Centre for Human Inspired Artificial Intelligence, Cambridge</li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="https://drive.google.com/file/d/0B0NrAS-EoM0JX1pzRU83QXJiR0k/view?usp=sharing&amp;resourcekey=0-JeXXF8jCa9E6W9B-z7r8og">Curriculum vitae</a>
+        <a class="btn" href="https://scholar.google.es/citations?user=4r9FA0AAAAAJ&amp;hl=en">Google Scholar</a>
+        <a class="btn" href="https://orcid.org/0000-0001-6353-1640">ORCID</a>
+        <a class="btn" href="https://www.linkedin.com/in/christopher-rauh-b518175/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="pic">
+      <div class="portrait" aria-label="Portrait of Christopher Rauh">CR<img src="assets/portrait.jpg" alt="Christopher Rauh" onerror="this.remove()"></div>
+      <div class="credit">Photo by Amélie Philibert</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="glance-h">
+  <div class="wrap">
+    <div class="glance">
+      <div>
+        <h2 id="glance-h">Research at a glance</h2>
+        <p>Every published paper and book chapter since 2017, one block each, by year of publication.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Publications per year, 2017 to 2026"></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Main publications</span><span><i style="background:var(--blue2)"></i>Other publications and chapters</span><span><i style="background:var(--acc)"></i>Forthcoming</span></div>
+  </div>
+</section>
+
+<section class="band zone" id="about" aria-labelledby="about-h">
+  <div class="wrap about">
+    <div>
+      <h2 id="about-h">About</h2>
+      <p>I am an ATRAE Distinguished Researcher at the Institute of Economic Analysis (CSIC) and Co-director of Graduate Studies at IDEA, the International Doctorate in Economic Analysis at the Universitat Autònoma de Barcelona. I am also Affiliated Professor at the Barcelona School of Economics and a Research Affiliate at CEPR, HCEO and IZA.</p>
+      <p>Before moving to Barcelona I was Professor of Economics and Data Science at the University of Cambridge, where I <a href="https://www.econ.cam.ac.uk/news/2023/economics-faculty-launch-mphil-economics-and-data-science">designed and founded the MPhil in Economics and Data Science</a>. I was also a <a href="https://www.trin.cam.ac.uk/news/reflections-the-economic-impact-of-covid-19/">Fellow of Trinity College Cambridge</a>, where I was Director of Studies. Before that I was an Assistant Professor at the Université de Montréal.</p>
+      <p>For my research I analyze unstructured data using machine learning and AI. I teach courses on the use of AI and data science in economics at the UAB, CEMFI, the Bank of England and the Central Bank of Colombia.</p>
+      <p>My fields are labor economics and political economy. I am co-founder and co-director of <a href="https://conflictforecast.org/">conflictforecast.org</a> and <a href="https://econai.iae-csic.org/">EconAI</a>, and have conducted multiple projects with the FCDO, the German Foreign Office, the OECD and the IMF. I have published in economics and political science journals such as the American Economic Review, the American Political Science Review, the Journal of the European Economic Association and the Journal of Public Economics. My work has been featured widely in the media, including The Guardian, the Washington Post, The Economist, the BBC, FAZ and Der Spiegel. I am listed amongst the <a href="https://ideas.repec.org/top/top.person.all10.html">top 1% of economists</a> in terms of research output in the last ten years.</p>
+    </div>
+    <div class="facts">
+      <dl>
+        <div><dt>Fields</dt><dd>Political economy, labor economics, data science, geoeconomics, machine learning, AI, media</dd></div>
+        <div><dt>Editorial</dt><dd>Associate Editor, Economic Journal</dd></div>
+        <div><dt>Affiliations</dt><dd>CEPR, IZA, HCEO</dd></div>
+        <div><dt>Policy work</dt><dd>FCDO, German Foreign Office, OECD, IMF</dd></div>
+        <div><dt>Previously</dt><dd>Professor of Economics and Data Science, University of Cambridge; Fellow and Director of Studies, Trinity College; Assistant Professor, Université de Montréal</dd></div>
+        <div><dt>Profiles</dt><dd><a href="https://scholar.google.es/citations?user=4r9FA0AAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://orcid.org/0000-0001-6353-1640">ORCID</a> · <a href="https://www.webofscience.com/wos/author/record/OHT-4344-2025">Web of Science</a> · <a href="https://www.linkedin.com/in/christopher-rauh-b518175/">LinkedIn</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h">Projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <h3>Conflictforecast.org</h3>
+        <p>Monthly updates on conflict and violence risk across the globe, with predicted conflict risk over the next 12 months.</p>
+        <p><a href="https://conflictforecast.org/">conflictforecast.org</a></p>
+        <p class="more">Talk for a broader audience at the <a href="https://www.youtube.com/watch?v=Bj7AUiren2A&amp;t=537s">Center of Governance and Markets, University of Pittsburgh</a></p>
+      </article>
+      <article class="proj">
+        <h3>Economic Policy Uncertainty</h3>
+        <p>Using millions of newspaper articles we re-construct and adjust the usual EPU measure for the crowding out of political and economic news during conflict, with monthly updates on 192 countries.</p>
+        <p><a href="https://econai.org/projects/EPU.html">econai.org/projects/EPU.html</a></p>
+      </article>
+      <article class="proj">
+        <h3>Covid Inequality Project</h3>
+        <p>Survey data from multiple waves across countries; we were the first to document that the outbreak of COVID-19 had a large and unequal impact on workers and mental health.</p>
+        <p><a href="https://sites.google.com/view/covidinequality/">covidinequalityproject.com</a></p>
+        <p class="more">Coverage: <a href="https://www.telegraph.co.uk/business/2020/04/03/young-poor-hit-first-coronavirus-ravages-economy/">Telegraph</a>, <a href="https://www.independent.co.uk/news/health/coronavirus-news-live-update-uk-cases-death-toll-press-conference-nhs-a9444606.html">Independent</a>, <a href="https://www.miragenews.com/workers-under-30-hit-harder-by-coronavirus-economic-shock-in-uk-and-us/">Mirage News</a>, <a href="https://www.theguardian.com/commentisfree/2020/apr/05/covid-19-jobs-wipeout-young-low-earners-hardest-hit">The Guardian</a>, <a href="https://www.bbc.co.uk/iplayer/episode/m000gxgn/newsnight-03042020">BBC Newsnight</a>, <a href="https://voxeu.org/article/large-and-unequal-impact-covid-19-workers">VoxEU</a>, <a href="https://www.wired.co.uk/article/coronavirus-jobs-market">Wired</a>, <a href="https://www.thetimes.co.uk/article/coronavirus-young-and-low-paid-hit-the-hardest-by-impact-of-covid-19-study-by-top-universities-shows-rwmm8vnr6">The Times</a>, <a href="https://www.washingtonpost.com/opinions/after-the-virus-will-we-choose-solidarity-or-division/2020/04/12/0acc7594-7b67-11ea-9bee-c5bf9d2e3288_story.html">Washington Post</a>, <a href="https://sites.google.com/view/covidinequality/media?authuser=0">more</a>. Talk for a broader audience: <a href="https://video.uni-mainz.de/Panopto/Pages/Embed.aspx?id=df165dc6-e77e-4c62-8754-ad5c013e022f">Mainz (in German)</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <h2 id="research-h">Research</h2>
+
+    <h3>Main publications</h3>
+    <ul class="pubs" data-kind="main">
+      <li data-year="2026" data-fc><span class="yr fc">Forth&shy;coming</span><div><div class="t"><a href="https://www.aeaweb.org/articles?id=10.1257/aer.20240410&amp;&amp;from=f">Myths, Morals, and Movies</a></div><div class="w">with Stelios Michalopoulos</div><div class="v">American Economic Review, forthcoming</div><div class="note">Coverage: <a href="https://www.youtube.com/watch?v=1rqs42FzNDQ">Business Scholarship Podcast</a>, <a href="https://www.weekendavisen.dk/2025-09/ideer/graensevagt-mod-hollywood">Weekendavisen</a> (in Danish), <a href="https://contrafactual.cl/articulos/que-tienen-en-comun-una-tragedia-griega-y-una-pelicula-de-marvel/">Contrafactual</a> (in Spanish)</div></div></li>
+      <li data-year="2026" data-fc><span class="yr fc">Forth&shy;coming</span><div><div class="t"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4935034">Measuring Local Climate Change Attention: Does it Affect Households and Firms</a></div><div class="w">with Leonard Kostovetsky, Lin Peng and Muhammed Yönaç</div><div class="v">Journal of Financial and Quantitative Analysis, forthcoming</div></div></li>
+      <li data-year="2026"><span class="yr">2026</span><div><div class="t"><a href="https://www.cemfi.es/~guner/GRV_Transfers_December2024.pdf">Means-Tested Transfers in the US: Facts and Parametric Estimates</a></div><div class="w">with Nezih Guner and Gustavo Ventura</div><div class="v">Review of Economic Dynamics, vol. 61, 101348, 2026</div></div></li>
+      <li data-year="2026"><span class="yr">2026</span><div><div class="t"><a href="https://www.econ.cam.ac.uk/sites/default/files/publication-cwpe-pdfs/cwpe2270.pdf">Beliefs about Maternal Labor Supply</a><span class="tag">Lead article</span></div><div class="w">with Teodora Boneva, Marta Golin and Katja Kaufmann</div><div class="v">Economic Journal, vol. 136, p. 373–401, February 2026</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://www.janeway.econ.cam.ac.uk/publication/jiwp2310">On the Black-White Gaps in Labor Supply and Earnings over the Lifecycle in the US</a></div><div class="w">with Arnau Valladares-Esteban</div><div class="v">Review of Economic Dynamics, vol. 51, p. 424–449, December 2023</div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://www.inet.econ.cam.ac.uk/research-papers/wp-abstracts?wp=2102">The Hard Problem of Prediction for Conflict Prevention</a></div><div class="w">with Hannes Mueller</div><div class="v">Journal of the European Economic Association, vol. 20 (6), p. 2440–2467, December 2022</div><div class="note">Media coverage: <a href="https://rdcsic.dicat.csic.es/en/serie-horizontes/535-key-topics-to-predict-conflict-information-and-civil-war">CSIC</a>, <a href="https://www.lavanguardia.com/internacional/20210325/6606676/web-pronostica-riesgo-conflicto-armado-mundo.html">La Vanguardia</a></div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://drive.google.com/file/d/1AzWW0c6lyBhCW71w578ihvVqo5n3Ykgl/view">Parental Beliefs about Returns to Different Types of Investments in School Children</a><span class="tag">Lead article</span></div><div class="w">with Orazio Attanasio and Teodora Boneva</div><div class="v">Journal of Human Resources, vol. 57, p. 1789–1825, November 2022</div><div class="note">Media coverage: <a href="https://www.standard.co.uk/news/education/parents-less-likely-to-invest-in-children-s-education-if-their-school-performs-poorly-study-shows-a3896711.html">Evening Standard</a>, <a href="https://hceconomics.uchicago.edu/news/research-spotlight-parental-beliefs-about-returns-different-types-investments-school-children">HCEO Research Spotlight</a>, <a href="https://www.tes.com/news/what-do-parents-think-makes-biggest-difference-pupil-outcomes">TES</a>, <a href="https://www.forbes.com/sites/shaheenajanjuhajivrajeurope/2019/07/01/the-time-is-right-for-building-a-social-mobility-pipeline-for-leadership/#27c8ce14d3fb">Forbes</a>, <a href="https://phys.org/news/2018-07-parents-inclined-invest-child-quality.html">Phys.org</a></div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="http://www.econ.cam.ac.uk/research-files/repec/cam/pdf/cwpe2017.pdf">Parental Beliefs about Returns to Child Health Investments</a></div><div class="w">with Pietro Biroli, Teodora Boneva and Akash Raja</div><div class="v">Journal of Econometrics, vol. 231 (1), p. 33–57, November 2022</div></div></li>
+      <li data-year="2020"><span class="yr">2020</span><div><div class="t"><a href="https://authors.elsevier.com/sd/article/S0047-2727%2820%2930109-2">Inequality in the Impact of the Coronavirus Shock: Evidence from Real Time Surveys</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">Journal of Public Economics, vol. 189, September 2020</div><div class="note">Media coverage: BBC, Washington Post, The Economist, Forbes, The Guardian; see the <a href="https://sites.google.com/view/covidinequality/media?authuser=0">project website</a></div></div></li>
+      <li data-year="2018"><span class="yr">2018</span><div><div class="t"><a href="https://academic.oup.com/jeea/advance-article/doi/10.1093/jeea/jvy006/4953252">Parental Beliefs about Returns to Educational Investments: The Later the Better?</a><span class="tag">Lead article</span></div><div class="w">with Teodora Boneva</div><div class="v">Journal of the European Economic Association, vol. 16 (6), p. 1669–1711, December 2018</div><div class="note">Media coverage: <a href="http://www.res.org.uk/details/mediabrief/10503996/MANY-PARENTS-INVEST-TIME-IN-THEIR-KIDS-TOO-LITTLE-TOO-LATE-Evidence-of-widesprea.html">RES</a></div></div></li>
+      <li data-year="2018"><span class="yr">2018</span><div><div class="t"><a href="https://www.cambridge.org/core/journals/american-political-science-review/article/reading-between-the-lines-prediction-of-political-violence-using-newspaper-text/4EABB473AFE18F157EEDE4339F34ABB0">Reading Between the Lines: Prediction of Political Violence Using Newspaper Text</a></div><div class="w">with Hannes Mueller</div><div class="v">American Political Science Review, vol. 112 (2), p. 358–375, May 2018</div><div class="note">Media coverage: <a href="http://focus.barcelonagse.eu/can-machine-learning-help-policymakers-detect-conflict/">Barcelona GSE Focus</a>, <a href="http://voxeu.org/article/why-we-fail-prevent-civil-wars">VoxEU</a></div></div></li>
+      <li data-year="2017"><span class="yr">2017</span><div><div class="t"><a href="http://www.sciencedirect.com/science/journal/00472727/146">Voting, Education, and the Great Gatsby Curve</a><span class="tag">Lead article</span></div><div class="v">Journal of Public Economics, vol. 146, p. 1–14, February 2017</div><div class="note">Former title “The Political Economy of Early and College Education: Can Voting Bend the Great Gatsby Curve?” <a href="http://www.ceps.lu/?type=news&amp;id=298">LISER Best Paper Prize for young researchers at ECINEQ 2015</a>. Media coverage: <a href="https://theconversation.com/if-poor-people-dont-vote-will-their-children-be-poor-as-well-46775">The Conversation</a>, <a href="http://www.netzpiloten.de/armut-wahlen-bildung-gerechtigkeit-generationen/#comments">Netzpiloten</a></div></div></li>
+    </ul>
+
+    <h3>Other publications</h3>
+    <ul class="pubs" data-kind="other">
+      <li data-year="2026" data-fc><span class="yr fc">Forth&shy;coming</span><div><div class="t"><a href="https://www.econ.cam.ac.uk/publications/cwpe/2551">Uncovering Economic Policy Uncertainty During Conflict</a></div><div class="w">with Sophie Brochet and Hannes Mueller</div><div class="v">Journal of Comparative Economics, forthcoming</div></div></li>
+      <li data-year="2026"><span class="yr">2026</span><div><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0927537126001314?dgcid=author">The Impact of Fear of Automation</a></div><div class="w">with Marta Golin</div><div class="v">Labour Economics, 2026</div><div class="note">Media coverage: <a href="https://www.reuters.com/markets/europe/tight-jobs-market-ai-meets-worker-shortage-2023-02-10/">Reuters</a>, <a href="https://cepr.org/voxeu/columns/workers-responses-threat-automation">VoxEU</a></div></div></li>
+      <li data-year="2026"><span class="yr">2026</span><div><div class="t"><a href="https://drive.google.com/file/d/10Omh3cgfsc2CNtI3PyKzd4MMLmEQ0NpZ/view?usp=sharing">Text-Based Measurement of Regional Economic Information</a></div><div class="v">Journal of the Spanish Economic Association (SERIEs), 2026</div></div></li>
+      <li data-year="2026"><span class="yr">2026</span><div><div class="t"><a href="https://drive.google.com/file/d/1LdHBWOOD08FQ-GmV9W9P_ffoscSj_RXV/view?usp=sharing">A Framework for Fragility: Guiding Measurement for Policy</a></div><div class="w">with Joan Margalef, Laura Mayoral and Hannes Mueller</div><div class="v">Policy Sciences, vol. 59, p. 647–665, 2026</div></div></li>
+      <li data-year="2025"><span class="yr">2025</span><div><div class="t"><a href="https://arxiv.org/abs/2407.11045">The 2023/24 VIEWS Prediction Challenge: Predicting the Number of Fatalities in Armed Conflict, with Uncertainty</a></div><div class="w">with Håvard Hegre et al.</div><div class="v">Journal of Peace Research, vol. 62 (6), p. 2070–2087, 2025</div></div></li>
+      <li data-year="2025"><span class="yr">2025</span><div><div class="t"><a href="https://viewsforecasting.org/wp-content/uploads/WorkingPaper_ConflictImpacts_LiteratureReview.pdf">The Impacts of Armed Conflict on Human Development: A Review of the Literature</a></div><div class="w">with Paola Vesco et al.</div><div class="v">World Development, 187, 106806, 2025</div></div></li>
+      <li data-year="2024"><span class="yr">2024</span><div><div class="t"><a href="https://www.econ.cam.ac.uk/publications/cwpe/2252">The Hidden Toll of the Pandemic: Excess Mortality in non-COVID-19 Hospital Patients</a></div><div class="w">with Thiemo Fetzer and Clara Schreiner</div><div class="v">Journal of Health Economics, 95, 102882, 2024</div></div></li>
+      <li data-year="2024"><span class="yr">2024</span><div><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S2666143824000127">The Information Content of Conflict, Social Unrest and Policy Uncertainty Measures for Macroeconomic Forecasting</a></div><div class="w">with Marina Diakonova, Luis Molina, Hannes Mueller and Javier J. Pérez</div><div class="v">Latin American Journal of Central Banking, vol. 5, issue 4, 2024</div></div></li>
+      <li data-year="2024"><span class="yr">2024</span><div><div class="t"><a href="https://academic.oup.com/economicpolicy/advance-article/doi/10.1093/epolic/eiae010/7587518">Building Bridges to Peace: A Quantitative Evaluation of Power-Sharing Agreements</a></div><div class="w">with Hannes Mueller</div><div class="v">Economic Policy, vol. 39, issue 118, p. 411–467, April 2024</div></div></li>
+      <li data-year="2024"><span class="yr">2024</span><div><div class="t"><a href="https://www.cambridge.org/core/journals/data-and-policy/article/introducing-a-global-dataset-on-conflict-forecasts-and-news-topics/AADA08BD5FC80EDD01E5CEBA7434F6E0">Introducing a Global Dataset on Conflict Forecasts and News Topics</a></div><div class="w">with Hannes Mueller and Ben Seimon</div><div class="v">Data &amp; Policy, vol. 6, e17, 2024</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://www.janeway.econ.cam.ac.uk/working-paper-pdfs/jiwp2211.pdf">Perceived Returns to Job Search</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">Labour Economics, vol. 80, 2023</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://www.janeway.econ.cam.ac.uk/working-paper-pdfs/jiwp2106.pdf">The Value of Sick Pay</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">European Economic Review, vol. 151, 2023</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://www.inet.econ.cam.ac.uk/research-papers/wp-abstracts?wp=2049">The Imperium of the Colonial Tongue? Evidence on Language Policy Preferences in Zambia</a></div><div class="w">with Rajesh Ramachandran</div><div class="v">Journal of African Economies, vol. 32 (1), p. 52–80, January 2023</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://rdcu.be/cT9rE">How to Measure Parenting Styles?</a></div><div class="w">with Laëtitia Renée</div><div class="v">Review of Economics of the Household, vol. 21, p. 1063–1082, 2023</div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://www.inet.econ.cam.ac.uk/research-papers/jiwp-abstracts?wp=2209">Using Past Violence and Current News to Predict Changes in Violence</a></div><div class="w">with Hannes Mueller</div><div class="v">International Interactions, vol. 48 (4), p. 579–596, 2022</div><div class="note">Companion paper of our winning entry for the ViEWS conflict prediction competition</div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://drive.google.com/file/d/1DllkzwfuDgFKY1cYTMoAWO8h7jB_YJk3/view?usp=sharing">The Impact of the Coronavirus Lockdown on Mental Health: Evidence from the US</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">Economic Policy, vol. 37 (109), p. 139–155, January 2022</div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0927537121000336?via%3Dihub">Can Perceived Returns Explain Enrollment Gaps in Postgraduate Education?</a></div><div class="w">with Teodora Boneva and Marta Golin</div><div class="v">Labour Economics, vol. 77, August 2022</div></div></li>
+      <li data-year="2022"><span class="yr">2022</span><div><div class="t"><a href="https://covid-19.iza.org/publications/dp13374/">Work Tasks that Can Be Done from Home: Evidence on the Variation within and across Occupations and Industries</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">Labour Economics, vol. 74, January 2022</div></div></li>
+      <li data-year="2020"><span class="yr">2020</span><div><div class="t"><a href="https://drive.google.com/file/d/173cuSrweSe9klMW0q98EDth5-ow5zsQa/view?usp=sharing">Furloughing</a></div><div class="w">with Abi Adams-Prassl, Teodora Boneva and Marta Golin</div><div class="v">Fiscal Studies, vol. 41 (3), p. 591–622, September 2020</div></div></li>
+      <li data-year="2020"><span class="yr">2020</span><div><div class="t"><a href="https://drive.google.com/open?id=1nq5AW9BrIg6tIt6CA13diat9MW23Cw6p">What Drives Enrollment Gaps in Further Education? The Role of Beliefs in Sequential Schooling Decisions</a></div><div class="w">with Chris Belfield, Teodora Boneva and Jonathan Shaw</div><div class="v">Economica, vol. 87, p. 490–529, April 2020</div><div class="note">Former title “Money or Fun? Why Students Want to Pursue Further Education”</div></div></li>
+      <li data-year="2018"><span class="yr">2018</span><div><div class="t"><a href="https://rdcu.be/2Fye">Discrimination Without Taste: How Discrimination Can Spill Over and Persist</a></div><div class="w">with Rajesh Ramachandran</div><div class="v">Journal of the Spanish Economic Association (SERIEs), vol. 9 (3), p. 249–274, August 2018</div><div class="note"><a href="https://drive.google.com/file/d/0B0NrAS-EoM0JSjBZck16M3hsczA/view?usp=sharing">Online appendix</a></div></div></li>
+      <li data-year="2018"><span class="yr">2018</span><div><div class="t"><a href="https://www.sciencedirect.com/science/article/pii/S0261379418300234">The Big Five Personality Traits and Partisanship in England</a><span class="tag">Lead article</span></div><div class="w">with Toke Aidt</div><div class="v">Electoral Studies, vol. 54, p. 1–21, August 2018</div><div class="note">Media coverage: <a href="https://www.washingtonpost.com/blogs/monkey-cage/wp/2015/05/05/personality-will-affect-the-british-election-results-but-not-the-way-you-think-it-will/">Washington Post blog</a>, <a href="https://www.eldiario.es/murcia/murcia_y_aparte/Moviles-movilidad-control-psicosocial_6_964213572.html">El Diario</a> (in Spanish)</div></div></li>
+      <li data-year="2018"><span class="yr">2018</span><div><div class="t"><a href="https://www.cambridge.org/core/journals/journal-of-demographic-economics/article/decomposing-gaps-between-roma-and-nonroma-in-romania/48777F8410A31AE27AA628A36BD891FC">Decomposing Gaps between Roma and non-Roma in Romania</a></div><div class="v">Journal of Demographic Economics, vol. 84 (2), p. 209–229, June 2018</div></div></li>
+    </ul>
+
+    <h3>Book chapters</h3>
+    <ul class="pubs" data-kind="other">
+      <li data-year="2024"><span class="yr">2024</span><div><div class="t"><a href="https://link.springer.com/rwe/10.1007/978-3-319-57365-6_445-1">Parenting Styles</a></div><div class="v">Handbook of Labor, Human Resources and Population Economics, 2024</div></div></li>
+      <li data-year="2023"><span class="yr">2023</span><div><div class="t"><a href="https://cepr.org/system/files/publication-files/181996-nation_building_big_lessons_from_successes_and_failures.pdf">Power Sharing, Conflict and State Building</a></div><div class="w">with Hannes Mueller and Dominic Rohner</div><div class="v">CEPR book <i>Nation Building: Big Lessons from Successes and Failures</i>, 2023</div></div></li>
+    </ul>
+
+    <h3>Working papers</h3>
+    <ul class="pubs" data-kind="wp">
+      <li><span class="yr">R&amp;R</span><div><div class="t"><a href="https://www.econ.cam.ac.uk/research-files/repec/cam/pdf/cwpe2208.pdf">How Do Transfers and Universal Basic Income Impact the Labor Market and Inequality?</a></div><div class="w">with Marcelo R. Santos</div><div class="v">Conditional acceptance at AEJ: Macroeconomics</div></div></li>
+      <li><span class="yr">2026</span><div><div class="t"><a href="https://bse.eu/research/working-papers/forecasting-forced-displacement-flows-using-machine">Forecasting Forced Displacement Flows Using Machine Learning</a></div><div class="w">with Laura Mayoral, Hannes Mueller, Ben Seimon and Ramón Talvi Robledo</div><div class="v">Revise and resubmit, International Journal of Forecasting</div><details><summary>Abstract</summary><p>Forced displacement is an important policy challenge, yet forecasting is hindered by sparse, annually observed flow data and reporting delays. This article proposes a forecasting method for country outflows and dyadic flows tailored to this sparse data setting. We combine slow-moving structural predictors with high-frequency text-based signals, compress high-dimensional news into low-dimensional topic representations via Latent Dirichlet Allocation to mitigate overfitting, and estimate a stacked ensemble of gradient-boosted trees that captures non-linear origin–destination interactions while making optimal use of the available data. We further apply conformal prediction to construct statistically valid prediction intervals for bilateral flows. Analyzing the text component yields that destination-specific search intensity of migration terms is a central predictor of subsequent dyadic displacement flows.</p></details></div></li>
+      <li><span class="yr">2023</span><div><div class="t"><a href="https://drive.google.com/file/d/1UxPMDHw5WCh2eDSKrjM_SnWPFXV2uxro/view?usp=share_link">City of God: Afterlife Beliefs and Job Support in Brazil</a></div><div class="w">with Tiago Cavalcanti, Sriya Iyer, Christian Roerig and Maryam Vaziri</div><div class="v">Revise and resubmit, International Economic Review</div><details><summary>Abstract</summary><p>Using primary data from Brazil, we quantify the link between religion, expectations and economic outcomes, suggesting a key complementarity that for religious networks to provide insurance in this life one also needs strong beliefs in the afterlife. Individuals invest more in their religious communities if they can also expect various forms of community support. The degree of this insurance channel varies across different religions and is highest for Pentecostals. Consistent with this, we build a lifecycle model with heterogeneous agents, imperfect insurance and afterlife beliefs. We discipline model parameters with our data and show that under certain parameterizations the job support channel exists as a by-product of coordinated beliefs in the afterlife. Our results provide evidence that insurance by the community would not be enough to induce religious investments. It is complementarity with beliefs in the afterlife which raises the returns of religious investments above the threshold. The community support and afterlife channel together provide an average value worth 9.6% of consumption in each year.</p></details></div></li>
+      <li><span class="yr">2021</span><div><div class="t"><a href="https://drive.google.com/file/d/1xYhUlJTamFOa2p2DzmyuJUUfpNNZVqMA/view?usp=sharing">Incarceration, Unemployment, and the Racial Marriage Divide</a></div><div class="w">with Elizabeth Caucutt and Nezih Guner</div><div class="note">Media coverage: <a href="https://www.bloomberg.com/news/articles/2018-10-16/another-reason-to-worry-about-fed-ammunition-eco-research-wrap">Bloomberg</a>, <a href="https://voxeu.org/article/incarceration-unemployment-and-black-white-marriage-gap-us">VoxEU</a>, <a href="https://focus.bse.eu/what-is-driving-the-racial-marriage-gap-in-the-united-states/">BSE Focus</a></div><details><summary>Abstract</summary><p>The difference in marriage rates between black and white Americans is striking. Wilson (1987) suggests that a skewed sex ratio and higher rates of incarceration and unemployment are responsible for lower marriage rates among the black population. In this paper, we take a dynamic look at the Wilson Hypothesis. Incarceration rates and labor market prospects of black men make them riskier spouses than white men. We develop an equilibrium search model of marriage, divorce, and labor supply in which transitions between employment, unemployment, and prison differ by race, education, and gender. The model also allows for racial differences in how individuals value marriage and divorce. We estimate the model and investigate how much of the racial divide in marriage is due to the Wilson Hypothesis and how much is due to differences in preferences for marriage. We find that the Wilson Hypothesis accounts for more than three quarters of the model's racial-marriage gap. This suggests policies that improve employment opportunities and/or reduce incarceration for black men could shrink the racial-marriage gap.</p></details></div></li>
+      <li><span class="yr">2025</span><div><div class="t"><a href="https://bw.bse.eu/wp-content/uploads/1522.pdf">The Causal Effects of Confidence Awareness on Financial Literacy and Behaviour</a></div><div class="w">with Ines Lee, Ana Lleó-Bono and Eileen Tipoe</div><details><summary>Abstract</summary><p>This paper examines whether increasing individuals’ awareness of their own confidence can influence financial behaviour. In a pre-registered online experiment with nearly 3,000 U.S. adults, we test the effects of a novel metacognitive intervention: personalised feedback on implicit confidence about one’s financial abilities, as measured by a custom Implicit Association Test (IAT), paired with an explanation of the importance of self-confidence in financial abilities. Treated participants show a significant reduction in “don’t know” responses on financial literacy tests and their performance in an incentivised investment task significantly improves: treated participants are less likely to make clearly dominated choices, more likely to select efficient allocations, and choose portfolios closer to the efficient frontier. These effects persist two weeks later in a follow-up survey with obfuscated framing. Heterogeneity analyses show stronger effects for females and for participants who understate their confidence (i.e. whose reported confidence is lower than what their IAT suggests).</p></details></div></li>
+      <li><span class="yr">2026</span><div><div class="t"><a href="https://drive.google.com/file/d/1uxZmjgEM4E4g5NFa8pjaKpFHbOpP6CUr/view?usp=share_link">Semantic Similarity Measures in Newspaper Text for Detecting and Predicting Disruptive Institutional Events</a></div><div class="w">with Laura Mayoral, Hannes Mueller, Margherita Philipp and Renato Vassallo</div><details><summary>Abstract</summary><p>This article proposes a semantic-similarity approach to detecting and predicting rare events in newspaper text, and applies it to institutional disruptions. Using a global news corpus covering more than 170 countries, we measure the similarity of headlines to event-specific prototypes in embedding space and aggregate these signals to identify disruptions to political institutions. We combine these text-based measures with supervised nowcasting and targeted human verification to expand existing datasets on military coups, irregular term-limit extensions, and weakening of the judiciary. The resulting event data are then used to forecast the likelihood of disruptions up to 12 months ahead, providing a high-frequency and scalable tool for monitoring institutional risk. As an illustration of its empirical value, we document that coups are followed by large and persistent declines in economic growth. More broadly, the framework can be adapted to detect and track a wide range of economic and political events and policy actions from news text in real time and in historical archives.</p></details></div></li>
+      <li><span class="yr">2024</span><div><div class="t"><a href="https://www.iae.csic.es/investigatorsMaterial/a24912125823sp50795.pdf">“If You Only Have a Hammer”: Optimal Dynamic Prevention Policy</a></div><div class="w">with Hannes Mueller, Alessandro Ruggieri and Ben Seimon</div><details><summary>Abstract</summary><p>We study the gains of improving forecasting for a policymaker who faces a recurring risk and has the choice between preventive early actions and de-escalating late actions. We build a Markov model where early and late interventions are the solution to an optimal stopping problems and the timing of intervention depends on the ability to forecast future states. We then study the role of forecasting for optimal armed conflict prevention in a model which is estimated using a large cross-country panel. Prevention benefits are substantial but critically depend on the systematic use of forecasting. The information rent of using a forecast is larger than 60% of GDP. In line with the theory we find that de-escalation policies reduce the incentives for prevention, whereas prevention increases incentives for de-escalation.</p></details></div></li>
+      <li><span class="yr">2024</span><div><div class="t"><a href="https://drive.google.com/file/d/1JuXXvGksA9GM-BEI3993n8vS48PxHMDL/view">Are Men’s Preferences for Couple Equity Misperceived? Evidence from Six Countries</a></div><div class="w">with Teodora Boneva, Ana Brás-Monteiro and Marta Golin</div><div class="note">Coverage: <a href="https://decorrespondent.nl/15774/pst-aanstaande-vader-je-bent-echt-niet-de-enige-die-straks-een-gelijke-verdeling-wil/34e3afb0-2755-08d8-0b7b-a4a37eed1c37">De Correspondent</a> (in Dutch)</div><details><summary>Abstract</summary><p>Gender gaps in labor supply and household responsibilities persist. Using representative survey data from 24,000 respondents across six countries, this paper explores the actual and perceived preferences of men for couple equity. We document that in all six countries, the majority of men state they prefer an equitable division of tasks within the household. At the same time, the actual share of men preferring couple equity is systematically underestimated in all six countries. The perceived shares vary substantially across the population, and they are positively associated with respondents’ own preferences for couple equity. Providing respondents with truthful information about the actual share of men preferring couple equity in their country shifts individual beliefs, own stated preferences for couple equity, as well as the willingness to pay for it. The estimated treatment effects are mainly driven by respondents who initially underestimated the actual share.</p></details></div></li>
+      <li><span class="yr">2022</span><div><div class="t"><a href="https://drive.google.com/file/d/1LucaKzf0s5Wi0Pj2IbMk5qtZAFfOxK1y/view?usp=sharing">Pandemic Pressures and Public Health Care: Evidence from England</a></div><div class="w">with Thiemo Fetzer</div><div class="note">Media coverage: <a href="https://news.sky.com/story/covid-19-at-least-4-000-non-covid-excess-deaths-caused-by-pandemic-in-england-report-finds-with-32-000-missing-cancer-treatment-12524411">Sky News</a>, <a href="https://institutions.newscientist.com/article/2237475-covid-19-news-strain-on-health-services-led-to-extra-non-covid-deaths/">New Scientist</a>, <a href="https://zeitung.faz.net/fas/wirtschaft/2022-01-30/b53e5e705a2f64adecb8134e40be0ee5/?GEPC=s9">FAZ</a>, <a href="https://www.economist.com/finance-and-economics/2023/01/15/why-health-care-services-are-in-chaos-everywhere">The Economist</a>, <a href="https://www.lavanguardia.com/economia/20230121/8695242/servicios-sanitarios-son-caos-todos-paises.html">La Vanguardia</a>, <a href="https://www.smh.com.au/world/europe/why-healthcare-services-are-in-chaos-all-around-the-western-world-20230120-p5ce4t.html">Sydney Morning Herald</a>, <a href="https://www.libertatea.ro/stiri/pandemie-sisteme-medicale-haos-4413816">Libertatea</a></div><details><summary>Abstract</summary><p>This paper documents that the COVID-19 pandemic induced pressures on the health care system have significant adverse knock-on effects on the accessibility and quality of non-COVID-19 care. We observe persistently worsened performance and longer waiting times in A&amp;E; drastically limited access to specialist care; notably delayed or inaccessible diagnostic services; acutely undermined access to and quality of cancer care. We find that providers under COVID-19 pressures experience notably more excess deaths among non-COVID related hospital episodes such as, for example, for treatment of heart attacks. We estimate there to be at least one such non-COVID-19 related excess death among patients being admitted to hospital for non-COVID-19 reasons for every 30 COVID-19 deaths that is caused by the disruption to the quality of care due to COVID-19. In total, this amounts to 4,003 non COVID-19 excess deaths from March 2020 to February 2021. Further, there are at least 32,189 missing cancer patients that should counterfactually have started receiving treatment which suggests continued increased numbers of excess deaths in the future due to delayed access to care in the past.</p></details></div></li>
+      <li><span class="yr">2021</span><div><div class="t"><a href="https://drive.google.com/file/d/1bQ8-JUi8X4pK_Vp_JUE0urxC5gCagqA0/view?usp=sharing">Socio-Economic Gaps in University Enrollment: The Role of Perceived Pecuniary and Non-Pecuniary Returns</a></div><div class="w">with Teodora Boneva</div><details><summary>Abstract</summary><p>We elicit students' beliefs about different pecuniary and non-pecuniary benefits of university education in a sample of 2,540 secondary school students. Students who would be the first generation in their family to go to university perceive both the pecuniary and the non-pecuniary returns to university education as significantly lower. We train a machine learning algorithm, a random forest, to predict intentions to enroll at university and find that differences in perceived returns across socio-economic groups explain a substantial share of the socio-economic gap. Among the non-pecuniary factors, perceptions about parental approval, beliefs about whether one would enjoy studying, and expected job satisfaction play the most important role. Using a small validation sample, we document that students' ex-ante stated probabilities are highly predictive of ex-post realized applications to university.</p></details></div></li>
+      <li><span class="yr">2021</span><div><div class="t"><a href="https://drive.google.com/open?id=1aQBX6cXcJXSLYEUeOXyNLKHUt6BJvWYy">The Rise of the “No Party” in England</a></div><div class="w">with Toke Aidt</div><details><summary>Abstract</summary><p>We document a remarkable increase over the past two and a half decades in the fraction of people in England feeling close to no party (the rise of the “no party”) which, today, is close to constituting an absolute majority. We develop a new method to distinguish between age, period, and cohort effects based on individual longitudinal survey data. We find that the rise of the “no party” is driven much more by a secular trend (period effects) than by cohort effects but that the aggregate cohort effects mask diverging trends between university graduates and those without university education. An investigation of the dynamics of party identification shows that party political disengagement has become more persistent over time.</p></details></div></li>
+      <li><span class="yr">&nbsp;</span><div><div class="t"><a href="https://drive.google.com/open?id=0B0NrAS-EoM0JQlpYdlN5TGFBSk0">Human Capital Production and Parental Beliefs</a></div><div class="w">with Teodora Boneva</div><details><summary>Abstract</summary><p>In this paper we incorporate parental beliefs about returns to parental time investments in the estimation of a human capital production function. We proceed in three steps. First, we collect data on parental beliefs about returns to parental time investments using hypothetical scenarios. We find that beliefs about returns to investments are a significant predictor of parental investments. Second, using the British Cohort Study we estimate a dynamic latent factor model of cognitive and noncognitive skill production and document how these skills map into outcomes over the lifecycle. Third, we combine the estimates from the two previous steps to simulate the effect of a shift in beliefs on investments and future child outcomes. We find that increasing beliefs about the returns to investments for parents with low perceived returns has large payoffs in terms of the future earnings of a child. The gains from increasing beliefs are greatest for children with parents at the bottom of the income distribution.</p></details></div></li>
+    </ul>
+
+    <h3>Policy work</h3>
+    <ul class="pubs">
+      <li><span class="yr">IMF</span><div><div class="t"><a href="https://www.imf.org/en/Publications/WP/Issues/2024/12/17/The-Urgency-of-Conflict-Prevention-A-Macroeconomic-Perspective-559143">The Urgency of Conflict Prevention: A Macroeconomic Perspective</a></div><div class="w">with Raphael A. Espinoza, Hannes Mueller and Ben Seimon</div><div class="v">For the IMF</div></div></li>
+      <li><span class="yr">GFO</span><div><div class="t"><a href="https://drive.google.com/file/d/1Tzpk7QeBsD07wOn2Lbmxf5unk1Mq3bBx/view?usp=sharing">The Peace Dividend of Power Sharing: Quantitative Evidence on the Reduction of Political Violence through Negotiation</a></div><div class="w">with Hannes Mueller</div><div class="v">For the German Foreign Office</div></div></li>
+      <li><span class="yr">FCDO</span><div><div class="t"><a href="https://www.econ.cam.ac.uk/research-files/repec/cam/pdf/cwpe2236.pdf">Dynamic Early Warning and Action Model</a></div><div class="w">with Hannes Mueller and Alessandro Ruggieri</div><div class="v">For the Foreign, Commonwealth &amp; Development Office</div></div></li>
+      <li><span class="yr">CEPR</span><div><div class="t"><a href="https://cepr.org/system/files/publication-files/223373-policy_insight_135_harnessing_ai_how_to_develop_and_integrate_automated_prediction_systems_for_humanitarian_anticipatory_acti.pdf">Harnessing AI: How to Develop and Integrate Automated Prediction Systems for Humanitarian Anticipatory Action</a></div><div class="w">with the Humanitarian Forecast Working Group</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="teaching" aria-labelledby="teaching-h">
+  <div class="wrap">
+    <h2 id="teaching-h">Teaching</h2>
+    <div class="cols2">
+      <ul class="teach">
+        <li><b>2024–</b><span>CEMFI Master's course “AI and Data Science for Economists”</span></li>
+        <li><b>2024–</b><span>UAB IDEA Master's course “AI and Data Science for Economists”</span></li>
+        <li><b>2024–</b><span>CEMFI Summer School “Unstructured Data”</span></li>
+        <li><b>2024</b><span>EEA workshop “How to Collect Your Own Data: A Primer on Survey Design”</span></li>
+        <li><b>2021–2023</b><span>MPhil course in Corporate Finance, University of Cambridge</span></li>
+        <li><b>2020–2023</b><span>Undergraduate course in Corporate Finance, University of Cambridge</span></li>
+        <li><b>2020–2023</b><span>MPhil course in Applied Econometrics, University of Cambridge</span></li>
+        <li><b>2020–2023</b><span>Director of Studies for undergraduates at Trinity College Cambridge, and tutorials in Microeconomics, Macroeconomics, Corporate Finance and Political Economy</span></li>
+        <li><b>2020–2023</b><span>MPhil course in Microeconomics, University of Cambridge</span></li>
+        <li><b>2022</b><span>PhD School of the Spanish Economic Association “How to Collect Your Own Survey Data?”</span></li>
+        <li><b>2022</b><span>CES short course “Perceived Returns and Human Capital”, LMU Munich</span></li>
+        <li><b>2021</b><span>Summer school “Development of Cognitive and Non-Cognitive Skills”, Interdisciplinary Public Center, JGU Mainz</span></li>
+      </ul>
+      <ul class="teach">
+        <li><b>2019</b><span>Graduate course in Inequality and Intergenerational Mobility, University of St Gallen</span></li>
+        <li><b>2019</b><span>PhD course in Labor Economics, Université de Montréal</span></li>
+        <li><b>2019</b><span>Undergraduate course in Applied Economics, Université de Montréal (in French)</span></li>
+        <li><b>2018</b><span>PhD course in Labor Economics, Université de Montréal</span></li>
+        <li><b>2018</b><span>Undergraduate course in Applied Economics, Université de Montréal (in French)</span></li>
+        <li><b>2017</b><span>Part of the undergraduate course in Political Economy, University of Cambridge</span></li>
+        <li><b>2015–2017</b><span>Tutorials in Public Economics, St Catharine's College Cambridge</span></li>
+        <li><b>2014</b><span>Tutorials in Economic Growth, University of Cambridge</span></li>
+        <li><b>2012</b><span>Teaching Assistant, Statistics II, Universitat Autònoma de Barcelona (in Catalan)</span></li>
+        <li><b>2011</b><span>Teaching Assistant, Macroeconomics I, Universitat Autònoma de Barcelona</span></li>
+        <li><b>2009</b><span>Teaching Assistant, Econometrics II, Universitat Autònoma de Barcelona (in Spanish)</span></li>
+        <li><b>2004–2006</b><span>Teaching Assistant, Business Mathematics, University of Applied Sciences Aachen</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="talks" aria-labelledby="talks-h">
+  <div class="wrap">
+    <h2 id="talks-h">Talks, podcasts and writing</h2>
+    <div class="cols2">
+      <div>
+        <h3 style="margin-top:0">Videos</h3>
+        <ul class="links">
+          <li><a href="https://parliamentlive.tv/Event/Index/5ee38235-eb75-4360-ac68-4ef09083e05f">Giving evidence at a House of Commons working group</a></li>
+          <li><a href="https://www.bloomberg.com/news/videos/2021-10-27/blive-bloomberg-equality-summit-linkedin-s-kimbrough-cambridge-university-s-rauh-on-covid-impact-on-working-women-10-30am">Bloomberg Equality Summit</a></li>
+          <li><a href="https://www.youtube.com/watch?v=NBK_cf0TPwo&amp;list=PLh9Xp7DYZRYG9I2ADBuwc27cPPQltrrPR&amp;index=20">Early Warning / Early Action Workshop, CIC at NYU</a></li>
+          <li><a href="https://www.youtube.com/watch?v=Bj7AUiren2A&amp;t=537s">Conflict forecasting, Center of Governance and Markets, University of Pittsburgh</a></li>
+          <li><a href="https://www.youtube.com/watch?v=nOTMSeP4qHI&amp;list=PLZo4iBEgQ8bxItQkxkGy2IKoFcevLDUUU">RES policy webinar: Households in lockdown</a></li>
+          <li><a href="https://www.youtube.com/watch?v=O0uQn1vnqgg">INET Cambridge alumni webinar: Firms and jobs most impacted by Covid-19</a></li>
+          <li><a href="https://www.youtube.com/watch?v=Yw6WIxsc2Qw">INET Cambridge alumni webinar: Inequalities in education and labor market outcomes</a></li>
+          <li><a href="https://www.youtube.com/watch?v=JrpD3YiIiVA">INET Cambridge: Economic inequality of the coronavirus shock</a></li>
+          <li><a href="https://video.uni-mainz.de/Panopto/Pages/Embed.aspx?id=df165dc6-e77e-4c62-8754-ad5c013e022f">Covid inequality, talk in Mainz (in German)</a></li>
+        </ul>
+        <h3>Other writing</h3>
+        <ul class="links">
+          <li><a href="https://standpointmag.co.uk/issues/july-2020/home-economics/">Standpoint: Home Economics</a></li>
+          <li><a href="https://standpointmag.co.uk/issues/may-june-2020/making-short-work/">Standpoint: Making Short Work</a></li>
+          <li><a href="https://www.trin.cam.ac.uk/news/reflections-the-economic-impact-of-covid-19/">Trinity Reflections: The economic impact of Covid-19</a></li>
+          <li><a href="https://drive.google.com/file/d/1pLMDgSadG2j4ie0w4rVtO1ukZf2aR5vl/view?usp=share_link">Beta version of the Global Risk Report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Podcasts</h3>
+        <ul class="links">
+          <li><a href="https://podcasters.spotify.com/pod/show/cambridge-faculty-of-econ/episodes/Chris-Rauh---Forecasting-Conflict-e2g5u1o/a-ab0bic5">Faculty of Economics Cambridge podcast on conflict prediction</a></li>
+          <li><a href="https://macrohive.com/hive-podcasts/ep-198-chris-rauh-on-how-to-use-ai-to-predict-conflicts/">MacroHive: How to predict conflict</a></li>
+          <li><a href="https://podcasters.spotify.com/pod/show/krisenvonmorgen/episodes/3--Gewalt-verstehen-und-vorhersagen-Vanessa-Gottwick-und-Christopher-Rauh-e1sbert/a-a92afnt">Krisen von morgen: Gewalt verstehen und vorhersagen</a> (in German)</li>
+          <li><a href="https://www.heise.de/hintergrund/MIT-Technology-Review-Podcast-Wie-KI-Kriege-vorhersagen-soll-7261994.html">MIT Technology Review</a> (in German)</li>
+          <li><a href="https://soundcloud.com/user-942134815/predecting-conflict-with-christopher-rauh-university-of-cambridge">NOVAFRICA: Predicting conflict</a></li>
+          <li><a href="https://www.youtube.com/watch?v=1rqs42FzNDQ">Business Scholarship Podcast: Myths, Morals, and Movies</a></li>
+          <li><a href="https://www.thenakedscientists.com/articles/interviews/covid-19-and-economy">Naked Scientists: Covid-19 and the economy</a></li>
+          <li><a href="https://www.youtube.com/watch?v=-PabidAUxTc&amp;t=422s">CSaP: The economic implications of Covid-19</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="media" aria-labelledby="media-h">
+  <div class="wrap">
+    <h2 id="media-h">Media</h2>
+    <p style="max-width:68ch;margin:0 0 22px">Selected press coverage. Coverage of individual papers is listed with each paper under <a href="#research">Research</a>.</p>
+    <details class="press" open>
+      <summary>Recent coverage</summary>
+      <ul>
+        <li><span>DW</span> <a href="https://www.dw.com/en/middle-east-using-ai-to-stop-dissent-before-it-even-starts/a-76095344">Deutsche Welle: Middle East using AI to stop dissent</a></li>
+        <li><span>IT Forum</span> <a href="https://itforum.com.br/noticias/ia-guerra/">IT Forum: IA e guerra</a></li>
+        <li><span>Nature</span> <a href="https://www.nature.com/nature-index/news/canadas-future-as-a-refuge-for-researchers-could-be-short-lived">Nature Index</a></li>
+        <li><span>2021</span> <a href="https://www.lavanguardia.com/internacional/20210325/6606676/web-pronostica-riesgo-conflicto-armado-mundo.html">La Vanguardia: web pronostica riesgo de conflicto armado</a></li>
+        <li><span>2020</span> <a href="https://www.theguardian.com/education/2020/aug/17/not-sure-about-uni-any-more-heres-what-you-need-to-think-about">The Guardian: Not sure about uni any more?</a></li>
+      </ul>
+    </details>
+    <details class="press">
+      <summary>Coverage of Covid-19 research, 2021</summary>
+      <ul>
+        <li><span>Jul 17</span> <a href="https://movimentoeconomico.com.br/juliana-guimaraes-desigualdade-no-impacto-da-crise-sanitaria-licoes-da-alemanha-eua-e-reino-unido/">Movimento Econômico</a></li>
+        <li><span>May 23</span> <a href="https://www.theaustralian.com.au/world/how-the-covid19-pandemic-upended-the-lives-of-working-parents/news-story/f5b21067379cb2508196f0af0b948180">The Australian</a></li>
+        <li><span>May 22</span> <a href="https://www.economist.com/international/2021/05/22/how-the-pandemic-has-upended-the-lives-of-working-parents">The Economist</a></li>
+        <li><span>May 13</span> <a href="https://www.derstandard.at/story/2000126577642/ungleichheit-nach-corona-kann-eine-erbschaftsteuer-gegenlenken">Der Standard</a></li>
+        <li><span>May 11</span> <a href="https://www.zeit.de/2021/20/soziale-ungleichheit-corona-krise-einkommen-armut-reichtum-wirtschaft/komplettansicht">Die Zeit</a></li>
+        <li><span>Apr 27</span> <a href="https://voxeu.org/article/lockdowns-widen-gender-gap-mental-health">VoxEU</a></li>
+        <li><span>Apr 12</span> <a href="https://politicalviolenceataglance.org/2021/04/12/locked-down-and-lashing-out-whats-driving-anti-asian-hate-crimes/">Political Violence at a Glance</a></li>
+        <li><span>Apr 11</span> <a href="https://theconversation.com/british-people-have-unusual-views-on-inequality-new-study-158453">The Conversation</a></li>
+        <li><span>Apr 7</span> <a href="https://www.kcl.ac.uk/british-people-see-geographical-inequalities-as-most-pressing-not-gender-or-race">King's College London blog</a></li>
+        <li><span>Mar 31</span> <a href="https://www.economic-policy.org/73rd-economic-policy-panel/lockdowns-widen-the-gender-gap-in-mental-health/">Economic Policy</a></li>
+        <li><span>Mar 15</span> <a href="https://www.eticaeconomia.it/il-diseguale-impatto-della-crisi-da-coronavirus-sul-mondo-del-lavoro-germania-regno-unito-e-stati-uniti-a-confronto/">Etica ed Economia</a></li>
+        <li><span>Mar 11</span> <a href="https://www.youtube.com/watch?v=KzL67Pu7jO0">UZH event series “Pandemic and Economics”</a></li>
+        <li><span>Mar 8</span> <a href="https://www.telegraph.co.uk/global-health/science-and-disease/coronavirus-news-covid-schools-reopen-lockdown-rules-vaccine/">The Telegraph</a></li>
+      </ul>
+    </details>
+    <details class="press">
+      <summary>Coverage of Covid-19 research, 2020</summary>
+      <ul>
+        <li><span>Dec 1</span> <a href="https://www.managers.org.uk/knowledge-and-insights/article/the-new-gender-politics-of-return-to-work/">Chartered Management Institute</a></li>
+        <li><span>Nov 6</span> <a href="https://www.thehrdirector.com/legal-updates/legal-updates-2020/two-thirds-uks-furloughed-workers-continued-job-in-covid-19-lockdown/">The HR Director</a></li>
+        <li><span>Nov 2</span> <a href="https://blogs.lse.ac.uk/businessreview/2020/11/02/covid-19-hurt-womens-employment-the-hardest/">LSE Blog</a></li>
+        <li><span>Oct 29</span> <a href="https://www.bbc.co.uk/programmes/m000nsk0">BBC Radio 5 (last 10 min)</a></li>
+        <li><span>Oct 14</span> <a href="https://www.lexology.com/library/detail.aspx?g=51206693-9749-4fc7-895e-b7ac3e571ca9">Lexology</a></li>
+        <li><span>Oct 13</span> <a href="https://hceconomics.uchicago.edu/news/research-spotlight-impact-coronavirus-lockdown-mental-health-evidence-us">HCEO Research Spotlight</a></li>
+        <li><span>Sep 25</span> <a href="https://www.telegraph.co.uk/women/politics/young-women-bearing-brunt-covids-second-wave/">The Telegraph</a></li>
+        <li><span>Sep 23</span> <a href="https://www.thescottishsun.co.uk/news/6078238/women-20-40-brunt-second-covid-wave-rise-hospital/">The Scottish Sun</a></li>
+        <li><span>Sep 23</span> <a href="https://www.thesun.co.uk/news/12746166/women-20-40-brunt-second-covid-wave-rise-hospital/">The Sun</a></li>
+        <li><span>Sep 22</span> <a href="https://www.theguardian.com/world/2020/sep/22/younger-women-bearing-brunt-of-second-wave-of-covid-in-uk">The Guardian</a></li>
+        <li><span>Sep 15</span> <a href="https://voxeu.org/vox-talks/what-next-uks-furloughed-workers">VoxEU podcast</a></li>
+        <li><span>Sep 4</span> <a href="https://www.gulf-times.com/story/672146/Welcome-back-to-school-Britain-s-economy-is-counting-on-you">Gulf Times</a></li>
+        <li><span>Sep 1</span> <a href="https://www.bloomberg.com/news/articles/2020-09-01/welcome-back-to-school-britain-s-economy-is-counting-on-you">Bloomberg</a></li>
+        <li><span>Aug 22</span> <a href="https://www.dailymail.co.uk/news/article-8654405/SIX-MILLION-furloughed-workers-broke-rules-doing-jobs-home-lockdown-major-report-finds">The Daily Mail</a></li>
+        <li><span>Aug 17</span> <a href="https://www.theguardian.com/education/2020/aug/17/not-sure-about-uni-any-more-heres-what-you-need-to-think-about">The Guardian</a></li>
+        <li><span>Aug 14</span> <a href="https://www.thebritishacademy.ac.uk/news/economists-warn-abrupt-and-premature-lockdown-lift-risks-higher-death-toll-and-double-dip-recession/">The British Academy</a></li>
+        <li><span>Aug 10</span> <a href="https://www.personneltoday.com/hr/two-thirds-continued-to-work-while-on-furlough/">Personnel Today</a></li>
+        <li><span>Aug 9</span> <a href="https://www.theguardian.com/uk-news/2020/aug/09/two-thirds-of-uks-furloughed-workers-continued-job-in-covid-19-lockdown">The Observer / The Guardian</a></li>
+        <li><span>Aug 2</span> <a href="https://www.sltrib.com/opinion/commentary/2020/08/01/utah-board-higher">Salt Lake Tribune</a></li>
+        <li><span>Jul 29</span> <a href="https://newseu.cgtn.com/news/2020-07-25/Notes-from-a-Pandemic-When-work-stops-working-SoaiBJbvyM/index.html">CGTN Europe</a></li>
+        <li><span>Jul 29</span> <a href="https://uk.news.yahoo.com/caroline-nokes-interview-boris-johnson-230135680.html">Yahoo UK</a></li>
+        <li><span>Jul 15</span> <a href="https://uk.movies.yahoo.com/coronavirus-pandemic-affecting-women-men-230107169.html">Yahoo UK</a></li>
+        <li><span>Jul 13</span> <a href="https://metro.co.uk/2020/07/13/female-led-industries-mothers-hit-hardest-governments-sexist-response-12984571/">Metro</a></li>
+        <li><span>Jul 12</span> <a href="https://www.thetimes.co.uk/article/the-cabinet-barbers-let-women-take-the-cuts-vxn908b2r">The Times</a></li>
+        <li><span>Jul 10</span> <a href="https://standpointmag.co.uk/issues/july-2020/home-economics/">Standpoint</a></li>
+        <li><span>Jul 8</span> <a href="https://www.horizont.net/marketing/nachrichten/war-for-talents-so-veraendert-corona-den-arbeitsmarkt-183959?crefresh=1">Horizont</a></li>
+        <li><span>Jul 2</span> <a href="https://www.nationalreview.com/corner/jobs-good-news-bad-news-and-wee-timrous-beasties/">National Review</a></li>
+        <li><span>Jun 30</span> <a href="https://www.weforum.org/agenda/2020/06/coronavirus-welfare-state-covid19/">World Economic Forum</a></li>
+        <li><span>Jun 28</span> <a href="https://www.npr.org/2020/06/28/883458147/how-coronavirus-could-widen-the-gender-wage-gap?t=1593364733713">NPR</a></li>
+        <li><span>Jun 25</span> <a href="https://bebas.kompas.id/baca/internasional/2020/06/25/wabah-korona-dorong-perempuan-ke-titik-nol/">Kompas</a></li>
+        <li><span>Jun 25</span> <a href="https://www.theweek.co.uk/107346/coronavirus-has-brought-the-welfare-state-back">The Week</a></li>
+        <li><span>Jun 24</span> <a href="https://theconversation.com/coronavirus-has-brought-the-welfare-state-back-and-it-might-be-here-to-stay-138564">The Conversation</a></li>
+        <li><span>Jun 24</span> <a href="https://qrius.com/the-world-is-seeing-the-return-of-the-welfare-state/">QRIUS</a></li>
+        <li><span>Jun 23</span> <a href="https://fnc.ebc.net.tw/FncNews/life/121438">EBC</a></li>
+        <li><span>Jun 23</span> <a href="https://www.thestar.com.my/lifestyle/family/2020/06/23/women-bear-the-brunt-of-virus-fallout-in-the-workplace">The Star</a></li>
+        <li><span>Jun 22</span> <a href="https://japantoday.com/category/business/women-bear-the-brunt-of-virus-fallout-in-workplace">Japan Today</a></li>
+        <li><span>Jun 22</span> <a href="https://economictimes.indiatimes.com/magazines/panache/women-bear-the-brunt-of-covid-outbreak-at-the-workplace-more-likely-to-be-furloughed-and-lose-jobs-as-compared-to-men/articleshow/76507377.cms">Economic Times</a></li>
+        <li><span>Jun 22</span> <a href="https://www.thejakartapost.com/news/2020/06/22/women-bear-the-brunt-of-virus-fallout-in-workplace.html">The Jakarta Post</a></li>
+        <li><span>Jun 22</span> <a href="https://www.arabnews.com/node/1693496/business-economy">Arab News</a></li>
+        <li><span>Jun 22</span> <a href="https://www.phnompenhpost.com/lifestyle/women-bear-brunt-virus-fallout-work">The Phnom Penh Post</a></li>
+        <li><span>Jun 21</span> <a href="https://www.indiatoday.in/world/story/women-bear-brunt-coronavirus-pandemic-fallout-workplace-1691333-2020-06-21">India Today</a></li>
+        <li><span>Jun 21</span> <a href="https://www.ultimahora.com/curiosidades-del-mundo-n2891226.html">Última Hora</a></li>
+        <li><span>Jun 21</span> <a href="https://www.timesofisrael.com/women-bear-brunt-of-virus-fallout-in-workplace/">Times of Israel</a></li>
+        <li><span>Jun 21</span> <a href="https://www.bangkokpost.com/world/1938560/women-bear-the-brunt-of-virus-fallout-in-workplace">Bangkok Post</a></li>
+        <li><span>Jun 20</span> <a href="https://www.em.com.br/app/noticia/internacional/2020/06/20/interna_internacional,1158436/pandemia-de-coronavirus-um-grande-retrocesso-para-o-emprego-das-mulhe.shtml">Estado de Minas</a></li>
+        <li><span>Jun 20</span> <a href="https://www.ledauphine.com/sante/2020/06/20/coronavirus-plus-de-456-000-morts-dans-le-monde">Le Dauphiné</a></li>
+        <li><span>Jun 20</span> <a href="https://www.france24.com/es/20200620-la-pandemia-del-coronavirus-un-gran-retroceso-para-el-empleo-de-las-mujeres">France 24</a></li>
+        <li><span>Jun 20</span> <a href="https://www.sudouest.fr/2020/06/20/licenciements-demissions-garde-des-enfants-le-covid-19-un-grand-bond-en-arriere-pour-l-emploi-des-femmes-7582072-4688.php">Sud Ouest</a></li>
+        <li><span>Jun 20</span> <a href="https://www.journaldemontreal.com/2020/06/20/le-covid-19-grand-bond-en-arriere-pour-lemploi-des-femmes">Le Journal de Montréal</a></li>
+        <li><span>Jun 20</span> <a href="https://www.nsctotal.com.br/noticias/pandemia-de-coronavirus-um-grande-retrocesso-para-o-emprego-das-mulheres">NSC Total</a></li>
+        <li><span>Jun 20</span> <a href="https://www.swissinfo.ch/spa/la-pandemia-del-coronavirus--un-gran-retroceso-para-el-empleo-de-las-mujeres/45850062">Swissinfo</a></li>
+        <li><span>Jun 4</span> <a href="https://www.economist.com/finance-and-economics/2020/06/04/downturns-tend-to-reduce-gender-inequality-not-under-covid-19">The Economist</a></li>
+        <li><span>Jun 3</span> <a href="https://www.zeit.de/wirtschaft/2020-06/wirtschaftskrise-arbeitsmarkt-arbeitslosigkeit-kurzarbeit-corona-prognose/seite-2">Die Zeit</a></li>
+        <li><span>Jun 2</span> <a href="https://www.prospectmagazine.co.uk/economics-and-finance/the-success-of-the-furlough-scheme-and-the-fear-of-what-comes-next-coronavirus-rishi-sunak">Prospect Magazine</a></li>
+        <li><span>May 29</span> <a href="https://www.spiegel.de/international/business/economic-scars-for-decades-to-come-a-f6e1f328-5125-4b6e-b5db-fb03998b05f6">Der Spiegel</a></li>
+        <li><span>May 23</span> <a href="https://www.bbc.co.uk/programmes/m000jtfd">BBC Radio 5 Live (2h mark)</a></li>
+        <li><span>May 23</span> <a href="https://www.spiegel.de/wirtschaft/soziales/generation-corona-jung-motiviert-abgehaengt-a-00000000-0002-0001-0000-000171037308">Der Spiegel</a></li>
+        <li><span>May 22</span> <a href="https://www.bbc.co.uk/programmes/p08dzkvl">BBC Newsnight</a></li>
+        <li><span>May 22</span> <a href="https://standpointmag.co.uk/issues/may-june-2020/making-short-work/">Standpoint Magazine</a></li>
+        <li><span>May 22</span> <a href="https://qz.com/work/1853196/will-covid-19-worsen-inequality-at-home-for-working-mothers/">Quartz</a></li>
+        <li><span>May 10</span> <a href="https://www.metrojornal.com.br/estilo-vida/2020/05/10/estudos-mostram-que-por-causa-isolamento-maes-gastam-50-mais-tempo-que-pais-na-assistencia-criancas.html">Metro Brazil</a></li>
+        <li><span>May 9</span> <a href="https://cangurunews.com.br/maes-na-quarentena/">Canguru News</a></li>
+        <li><span>May 8</span> <a href="https://qz.com/1853394/lockdown-is-damaging-mental-health-but-only-for-women/">Quartz</a></li>
+        <li><span>May 7</span> <a href="https://www.youtube.com/watch?v=-PabidAUxTc&amp;t=422s">CSaP podcast</a></li>
+        <li><span>May 6</span> <a href="https://nonprofitquarterly.org/women-work-inequity-the-same-old-story-even-in-a-pandemic/">Nonprofit Quarterly</a></li>
+        <li><span>May 5</span> <a href="https://www.oekonomenstimme.org/artikel/2020/05/der-corona-schock-und-der-deutsche-arbeitsmarkt-vor-allem-junge-und-niedrig-qualifizierte-betroffen/">Ökonomenstimme</a></li>
+        <li><span>May 4</span> <a href="https://www.liberation.fr/debats/2020/05/04/comment-le-covid-creuse-les-inegalites_1787324">Libération</a></li>
+        <li><span>May 4</span> <a href="https://www.bbc.com/turkce/haberler-dunya-52533836">BBC Turkish</a></li>
+        <li><span>May 3</span> <a href="https://www.uol.com.br/universa/noticias/redacao/2020/05/03/maes-sao-as-mais-afetadas-pelo-isolamento-indica-pesquisa.htm?app=uol-noticias">UOL</a></li>
+        <li><span>May 3</span> <a href="https://www.theguardian.com/world/2020/may/03/i-feel-like-a-1950s-housewife-how-lockdown-has-exposed-the-gender-divide">The Guardian</a></li>
+        <li><span>Apr 30</span> <a href="https://www.economist.com/briefing/2020/04/30/the-90-economy-that-lockdowns-will-leave-behind">The Economist</a></li>
+        <li><span>Apr 28</span> <a href="https://www.thenakedscientists.com/articles/interviews/covid-19-and-economy">The Naked Scientists podcast</a></li>
+        <li><span>Apr 28</span> <a href="https://www.wired.co.uk/article/coronavirus-economic-impact">Wired</a></li>
+        <li><span>Apr 27</span> <a href="https://24plus.ilsole24ore.com/art/perche-millennials-usciranno-ancora-piu-poveri-questa-crisi-ADfBzhL">Il Sole 24 Ore</a></li>
+        <li><span>Apr 27</span> <a href="https://www.vogue.co.uk/arts-and-lifestyle/article/job-searching-during-lockdown">Vogue</a></li>
+        <li><span>Apr 22</span> <a href="https://www.cambridgenetwork.co.uk/news/women-bear-brunt-coronavirus-economic-shutdown-uk-and-us">Cambridge Network</a></li>
+        <li><span>Apr 21</span> <a href="https://www.vice.com/en_uk/article/5dmxv5/what-our-lockdown-exit-strategy-should-be-according-to-three-experts">Vice</a></li>
+        <li><span>Apr 21</span> <a href="https://www.miragenews.com/women-bear-brunt-of-coronavirus-economic-shutdown-in-uk-and-us/">Mirage News</a></li>
+        <li><span>Apr 21</span> <a href="https://blogs.lse.ac.uk/businessreview/2020/04/21/covid-19-is-increasing-the-divide-in-life-chances-between-rich-and-poor/">LSE blog</a></li>
+        <li><span>Apr 17</span> <a href="https://www.forbes.com/sites/wesleywhistle/2020/04/17/college-graduates-are-less-likely-to-become-unemployed-due-to-the-coronavirus/#472afd2e61e4">Forbes</a></li>
+        <li><span>Apr 17</span> <a href="https://qnewshub.com/business/college-graduates-are-less-likely-to-become-unemployed-due-to-the-coronavirus/">QNewsHub</a></li>
+        <li><span>Apr 16</span> <a href="https://www.economist.com/united-states/2020/04/16/american-inequality-meets-covid-19">The Economist</a></li>
+        <li><span>Apr 13</span> <a href="https://www.washingtonpost.com/opinions/after-the-virus-will-we-choose-solidarity-or-division/2020/04/12/0acc7594-7b67-11ea-9bee-c5bf9d2e3288_story.html">Washington Post</a></li>
+        <li><span>Apr 8</span> <a href="https://voxeu.org/article/large-and-unequal-impact-covid-19-workers">VoxEU</a></li>
+        <li><span>Apr 8</span> <a href="https://www.wired.co.uk/article/coronavirus-jobs-market">Wired</a></li>
+        <li><span>Apr 8</span> <a href="https://it.notizie.yahoo.com/il-coronavirus-rotto-il-mercato-124730451.html">Yahoo Italy</a></li>
+        <li><span>Apr 5</span> <a href="https://www.theguardian.com/commentisfree/2020/apr/05/covid-19-jobs-wipeout-young-low-earners-hardest-hit">The Guardian</a></li>
+        <li><span>Apr 5</span> <a href="https://phys.org/news/2020-04-younger-workers-harder-coronavirus-economic.html">Phys.org</a></li>
+        <li><span>Apr 4</span> <a href="https://www.thetimes.co.uk/edition/business/coronavirus-young-and-low-paid-hit-the-hardest-by-impact-of-covid-19-study-by-top-universities-shows-rwmm8vnr6">The Times</a></li>
+        <li><span>Apr 4</span> <a href="https://www.maisconhecer.com/humanidade/1971/Trabalhadores-mais-jovens-sao-mais-afetados-pelo-choque-economico-do-coronavirus-no-Reino-Unido-e-nos-EUA">MaisConhecer</a></li>
+        <li><span>Apr 3</span> <a href="https://www.bbc.co.uk/iplayer/episode/m000gxgn/newsnight-03042020">BBC Newsnight</a></li>
+        <li><span>Apr 3</span> <a href="https://www.miragenews.com/workers-under-30-hit-harder-by-coronavirus-economic-shock-in-uk-and-us/">Mirage News</a></li>
+        <li><span>Apr 3</span> <a href="https://www.thetelegraphandargus.co.uk/news/18355432.live-latest-news-coronavirus/">Telegraph and Argus</a></li>
+        <li><span>Apr 3</span> <a href="https://www.telegraph.co.uk/business/2020/04/03/young-poor-hit-first-coronavirus-ravages-economy/">The Telegraph</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>Instituto de Análisis Económico (IAE-CSIC)<br>Avinguda de l'Eix Central, Campus UAB<br>08193 Cerdanyola del Vallès (Barcelona), Spain</p>
+      <p>Email: cr542 [at] cam.ac.uk<br>Phone: +34 935 806 612</p>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <p><a href="https://scholar.google.es/citations?user=4r9FA0AAAAAJ&amp;hl=en">Google Scholar</a><br>
+      <a href="https://orcid.org/0000-0001-6353-1640">ORCID 0000-0001-6353-1640</a><br>
+      <a href="https://www.webofscience.com/wos/author/record/OHT-4344-2025">Web of Science OHT-4344-2025</a><br>
+      <a href="https://www.linkedin.com/in/christopher-rauh-b518175/">LinkedIn</a><br>
+      <a href="https://conflictforecast.org/">conflictforecast.org</a> · <a href="https://econai.iae-csic.org/">EconAI</a></p>
+    </div>
+  </div>
+  <div class="wrap"><p class="small">© Christopher Rauh</p></div>
+</footer>
+
+<script>
+{
+  const items=[...document.querySelectorAll('.pubs[data-kind=main]>li,.pubs[data-kind=other]>li')].map(li=>({y:+li.dataset.year,main:li.parentElement.dataset.kind==='main',fc:li.hasAttribute('data-fc')}));
+  const years=[];for(let y=2017;y<=2026;y++)years.push(y);
+  const by=years.map(y=>items.filter(d=>d.y===y).sort((a,b)=>(b.main-a.main)||(a.fc-b.fc)));
+  const top=items.filter(d=>d.main).length;
+  document.getElementById('stats').innerHTML='<div class="stat"><b>'+items.length+'</b><span>journal articles and chapters</span></div><div class="stat"><b>'+top+'</b><span>main publications, incl. AER, APSR, JEEA</span></div>';
+  const s=document.getElementById('fig');
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight,L=4,R=4,T=24,B=28;
+    const max=Math.max(...by.map(a=>a.length));
+    const cw=(W-L-R)/years.length;
+    const cell=Math.min((H-T-B)/max,cw*0.62);
+    const bw=Math.min(cw*0.62,cell*1.6);
+    let out='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1.5"/>';
+    by.forEach((arr,i)=>{
+      const cx=L+cw*i+cw/2;
+      arr.forEach((d,j)=>{
+        const c=d.fc?'var(--acc)':d.main?'var(--blue)':'var(--blue2)';
+        out+='<rect x="'+(cx-bw/2)+'" y="'+(H-B-(j+1)*cell+1.5)+'" width="'+bw+'" height="'+(cell-3)+'" rx="2" fill="'+c+'"/>';
+      });
+      if(arr.length)out+='<text x="'+cx+'" y="'+(H-B-arr.length*cell-6)+'" text-anchor="middle" style="fill:var(--ink);font-weight:600">'+arr.length+'</text>';
+      const lab=W<520?("'"+String(years[i]).slice(2)):years[i];
+      out+='<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+lab+'</text>';
+    });
+    s.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+out+'</svg>';
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
