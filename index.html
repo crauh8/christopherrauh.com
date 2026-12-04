@@ -12,7 +12,6 @@
 <style>
 /* VOICE work: an academic's home page, calm and exact
    IDEA an engineering datasheet for a research programme: one cobalt strip, dense exact panels
-   PICTURE "Research at a glance": every published paper drawn as a block, stacked by year, coloured by type
    COLOUR white ground, black ink, cobalt #1240e0 lead, pale #eef2ff zones, one orange accent for forthcoming
    TYPE Space Grotesk 600 + Inter
    LAYOUT laptop: cobalt strip with name left, portrait right, chart full width below; phone: name, portrait, chart, then sections */
@@ -53,17 +52,6 @@ nav.top li a:hover{color:var(--ink)}
 .portrait{position:relative;aspect-ratio:454/530;background:#0d2fae;border-radius:4px;overflow:hidden;display:grid;place-items:center;font:700 72px/1 "Space Grotesk",sans-serif;color:#8ea6ff}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .credit{font-size:13px;color:#c8d3ff;margin-top:8px}
-.glance{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:end}
-.glance h2{margin-bottom:8px}
-.glance p{margin:0;color:var(--mute)}
-.fig{position:relative;height:260px;margin-top:24px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:13px Inter,sans-serif;fill:var(--mute)}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
-.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.stat b{display:block;font:600 40px/1 "Space Grotesk",sans-serif;color:var(--blue)}
-.stat span{font-size:14px;color:var(--mute)}
 .about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 .about p{margin:0 0 16px;max-width:68ch}
 .facts{border-top:2px solid var(--ink)}
@@ -107,9 +95,9 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);ga
 footer h2{color:#fff}
 footer p{margin:0 0 10px}
 .small{font-size:13px;color:#c8d3ff;margin-top:28px}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) 180px}.glance{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) 180px}.projects{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){nav.top ul{display:none}}
-@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;width:140px}.portrait{font-size:44px}.roles{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.pubs>li{grid-template-columns:minmax(0,1fr);gap:2px}.teach li{grid-template-columns:minmax(0,1fr);gap:0}.fig{height:220px}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{order:-1;width:140px}.portrait{font-size:44px}.roles{grid-template-columns:minmax(0,1fr)}.cols2{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.pubs>li{grid-template-columns:minmax(0,1fr);gap:2px}.teach li{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -157,20 +145,6 @@ footer p{margin:0 0 10px}
     </div>
   </div>
 </header>
-
-<section class="band" aria-labelledby="glance-h">
-  <div class="wrap">
-    <div class="glance">
-      <div>
-        <h2 id="glance-h">Research at a glance</h2>
-        <p>Every published paper and book chapter since 2017, one block each, by year of publication.</p>
-      </div>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="fig" id="fig" role="img" aria-label="Publications per year, 2017 to 2026"></div>
-    <div class="key"><span><i style="background:var(--blue)"></i>Main publications</span><span><i style="background:var(--blue2)"></i>Other publications and chapters</span><span><i style="background:var(--acc)"></i>Forthcoming</span></div>
-  </div>
-</section>
 
 <section class="band zone" id="about" aria-labelledby="about-h">
   <div class="wrap about">
@@ -528,36 +502,5 @@ footer p{margin:0 0 10px}
   </div>
   <div class="wrap"><p class="small">© Christopher Rauh</p></div>
 </footer>
-
-<script>
-{
-  const items=[...document.querySelectorAll('.pubs[data-kind=main]>li,.pubs[data-kind=other]>li')].map(li=>({y:+li.dataset.year,main:li.parentElement.dataset.kind==='main',fc:li.hasAttribute('data-fc')}));
-  const years=[];for(let y=2017;y<=2026;y++)years.push(y);
-  const by=years.map(y=>items.filter(d=>d.y===y).sort((a,b)=>(b.main-a.main)||(a.fc-b.fc)));
-  const top=items.filter(d=>d.main).length;
-  document.getElementById('stats').innerHTML='<div class="stat"><b>'+items.length+'</b><span>journal articles and chapters</span></div><div class="stat"><b>'+top+'</b><span>main publications, incl. AER, APSR, JEEA</span></div>';
-  const s=document.getElementById('fig');
-  const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight,L=4,R=4,T=24,B=28;
-    const max=Math.max(...by.map(a=>a.length));
-    const cw=(W-L-R)/years.length;
-    const cell=Math.min((H-T-B)/max,cw*0.62);
-    const bw=Math.min(cw*0.62,cell*1.6);
-    let out='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1.5"/>';
-    by.forEach((arr,i)=>{
-      const cx=L+cw*i+cw/2;
-      arr.forEach((d,j)=>{
-        const c=d.fc?'var(--acc)':d.main?'var(--blue)':'var(--blue2)';
-        out+='<rect x="'+(cx-bw/2)+'" y="'+(H-B-(j+1)*cell+1.5)+'" width="'+bw+'" height="'+(cell-3)+'" rx="2" fill="'+c+'"/>';
-      });
-      if(arr.length)out+='<text x="'+cx+'" y="'+(H-B-arr.length*cell-6)+'" text-anchor="middle" style="fill:var(--ink);font-weight:600">'+arr.length+'</text>';
-      const lab=W<520?("'"+String(years[i]).slice(2)):years[i];
-      out+='<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+lab+'</text>';
-    });
-    s.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+out+'</svg>';
-  };
-  const ro=new ResizeObserver(draw);ro.observe(s);
-}
-</script>
 </body>
 </html>
